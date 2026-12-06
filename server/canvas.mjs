@@ -24,7 +24,7 @@ const IMAGES = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jp
 const FONTS = { '.ttf': 'font/ttf', '.otf': 'font/otf', '.ttc': 'font/collection', '.woff': 'font/woff', '.woff2': 'font/woff2' }
 const UI_TYPES = { '.js': 'text/javascript', '.css': 'text/css' }
 const FOREVER = { 'cache-control': 'max-age=31536000, immutable' }
-const EXPORT = /^((?:@[\w-]+(?:\([^)\n]*\))?\s+)*)export ([\w-]+) = (\w+)/gm
+const EXPORT = /^((?:@[\w-]+(?:\([^)\n]*\))?\s+)*)export ([\w-]+) = (\w+)(?: : ([\w.-]+))?/gm
 const EDITABLE = new Set(['contents', 'fill', 'font-size', 'font-style', 'corner-radius', 'layout.item-gap', 'padding', 'display'])
 const LITERAL = /^(-?\d+(\.\d+)?(px|%)?|#[\da-f]{3,8}|\.(visible|hidden))$/i
 const TOKEN_VALUE = /^[\w#.%(), -]+$/
@@ -224,9 +224,12 @@ const project = async () => {
     const { canvasColor } = JSON.parse(config)
     const isCanvas = token => !Object.keys(token.context).length && [...token.scope, token.name].join('.') === canvasColor?.token
     const files = [...sources].flatMap(([file, source]) => {
+      // A source registers its variants with @variants(...); @variant is the older spelling.
+      const registered = new Set([...source.matchAll(/@variants\(([^)]*)\)/g)].flatMap(match => match[1].split(',').map(name => name.trim())))
+      // A contextual variant of another file's layer is that layer in another context, not a component of this file.
       const exports = [...source.matchAll(EXPORT)]
-        .filter(match => match[3] !== 'tokens')
-        .map(match => ({ name: match[2], variant: /@variant\b/.test(match[1]) }))
+        .filter(match => match[3] !== 'tokens' && !(/@context\b/.test(match[1]) && match[4]?.includes('.')))
+        .map(match => ({ name: match[2], variant: /@variant\b/.test(match[1]) || registered.has(match[2]) }))
       return exports.length || !/= tokens\b/.test(source) ? [{ file, exports }] : []
     })
     return {

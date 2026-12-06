@@ -11,9 +11,11 @@ import "tokens/spacing.elyx" as Spacing
 import "blocks/inspector.elyx" as Inspector
 import "blocks/focus.elyx" as Focus
 import "screens/board.elyx" as Board
+import "index.elyx" as Index
 
 // The canvas on its own: a slim bar on top, one floating toolbar below, and the
 // whole board in between. The panel buttons in the top bar bring the panels back.
+@variants(Index.focusDark)
 export focus = frame {
   title: "Canvas first",
   caption: "The board fills the window. The top bar keeps the project, the page and Share; the panel buttons bring the panels back.",

@@ -3,8 +3,10 @@ import "tokens/radius.elyx" as Radius
 import "components/controls.elyx" as Controls
 import "components/type.elyx" as Text
 import "sample/product.elyx" as Sample
+import "readme/index.elyx" as Board
 
 // Redrawn at the exact zoom, so even a corner stays sharp.
+@variants(Board.sharpZoomDark)
 export sharpZoom = frame {
   left: 0px,
   top: 0px,

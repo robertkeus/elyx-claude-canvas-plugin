@@ -5,8 +5,10 @@ import "blocks/token-popover.elyx" as Popover
 import "components/canvas.elyx" as Canvas
 import "components/controls.elyx" as Controls
 import "sample/product.elyx" as Sample
+import "readme/index.elyx" as Board
 
 // Drag a screen, and the file remembers where it went.
+@variants(Board.dragScreensDark)
 export dragScreens = frame {
   left: 0px,
   top: 0px,

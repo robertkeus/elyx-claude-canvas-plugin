@@ -126,7 +126,6 @@ export center = frame {
     height: Spacing.size.stage-height,
     fill: Colors.colors.stage,
     border: {color: Colors.colors.line, width: 1px, sides: [.left, .right]},
-    slot: .true,
     children: hud,
 
     // The one floating bar: how the board is drawn, the zoom, and Claude.

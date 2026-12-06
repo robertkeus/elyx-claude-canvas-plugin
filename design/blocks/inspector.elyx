@@ -85,8 +85,7 @@ export rail = frame {
   body = frame {
     width: 100%,
     layout: {direction: .column},
-    padding: [0px, 12px],
-    slot: .true
+    padding: [0px, 12px]
   }
 }
 
@@ -863,6 +862,7 @@ export claudeRail = frame : rail {
 }
 
 // One commit in the History tab: what changed, who, when.
+@variants(revisionRowActive)
 export revisionRow = frame {
   left: 2560px,
   top: 0px,
@@ -913,7 +913,6 @@ export revisionRow = frame {
 }
 
 // The commit on screen.
-@variant
 export revisionRowActive = frame : revisionRow {
   left: 2560px,
   top: 80px,

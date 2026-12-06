@@ -35,12 +35,12 @@ export logo = frame {left: 0px, top: 560px, layout: {direction: .row, align-item
 }
 
 // ── Buttons: 48px secondary (white, hairline, contact shadow). The primary variant is the one blue fill per section.
+@variants(primaryButton)
 export button = frame {left: 400px, top: 560px, height: 48px, padding: [0px, 20px], corner-radius: T.radius.control, fill: T.colors.bg, border: {color: T.colors.line, width: 1px}, shadow: T.shadows.control, layout: {direction: .row, align-items: .center, item-gap: 8px}, children: [label, arrow]
   label = text {contents: "Talk to sales", font-family: T.fonts.body, font-style: T.weights.medium, font-size: T.size.button, fill: T.colors.ink}
   arrow = asset {width: 16px, height: 16px, contents: arrowIcon, fill: T.colors.ink, display: .none}
 }
 
-@variant
 export primaryButton = frame : button {
   left: 400px,
   top: 620px,
@@ -58,17 +58,14 @@ export textLink = frame {left: 400px, top: 690px, layout: {direction: .row, alig
 }
 
 // ── Status badge: a dot plus a word, so state never rides on colour alone.
+@variants(successBadge, warningBadge, dangerBadge, accentBadge)
 export badge = frame {left: 700px, top: 560px, height: 22px, padding: [0px, 8px], corner-radius: T.radius.pill, fill: T.colors.surface-2, layout: {direction: .row, align-items: .center, item-gap: 4px}, children: [dot, label]
   dot = frame {width: 6px, height: 6px, corner-radius: 3px, fill: T.colors.muted}
   label = text {contents: "Draft", font-family: T.fonts.body, font-style: T.weights.medium, font-size: T.size.ui, fill: T.colors.muted}
 }
-@variant
 export successBadge = frame : badge {left: 700px, top: 590px, fill: T.colors.success-soft, dot {fill: T.colors.success} label {contents: "Approved", fill: T.colors.success-ink}}
-@variant
 export warningBadge = frame : badge {left: 700px, top: 620px, fill: T.colors.warning-soft, dot {fill: T.colors.warning} label {contents: "In review", fill: T.colors.warning-ink}}
-@variant
 export dangerBadge = frame : badge {left: 700px, top: 650px, fill: T.colors.danger-soft, dot {fill: T.colors.danger} label {contents: "Blocked", fill: T.colors.danger-ink}}
-@variant
 export accentBadge = frame : badge {left: 700px, top: 680px, fill: T.colors.accent-soft, dot {fill: T.colors.accent} label {contents: "Most chosen", fill: T.colors.accent}}
 
 // Trend chip: an up-right arrow and a signed number.
@@ -97,6 +94,7 @@ export checkItem = frame {left: 900px, top: 660px, layout: {direction: .row, ali
 }
 
 // ── App sidebar item. The active variant lifts onto white.
+@variants(navItemActive)
 export navItem = frame {left: 1100px, top: 560px, width: 148px, height: 32px, padding: [0px, 12px], corner-radius: T.radius.control, layout: {direction: .row, align-items: .center, item-gap: 8px}, children: [glyph, label, tally]
   glyph = asset {width: 16px, height: 16px, contents: houseIcon, fill: T.colors.muted}
   label = text {contents: "Overview", font-family: T.fonts.body, font-style: T.weights.medium, font-size: T.size.label, fill: T.colors.muted}
@@ -104,7 +102,6 @@ export navItem = frame {left: 1100px, top: 560px, width: 148px, height: 32px, pa
     n = text {contents: "3", font-family: T.fonts.body, font-style: T.weights.strong, font-size: T.size.micro, fill: T.colors.on-deep}
   }
 }
-@variant
 export navItemActive = frame : navItem {left: 1100px, top: 600px, fill: T.colors.bg, border: {color: T.colors.line, width: 1px}, shadow: T.shadows.control, glyph {fill: T.colors.ink} label {fill: T.colors.ink}}
 
 // ── KPI card: label, tabular value, trend chip + comparison.
@@ -349,7 +346,7 @@ export featureCopy = frame {left: 0px, top: 1960px, width: 440px, layout: {direc
 
 // ── Small feature card: a surface "art" slot for its own drawn visual, then title and copy.
 export featureCard = frame {left: 500px, top: 1960px, width: 384px, corner-radius: T.radius.panel, fill: T.colors.bg, border: {color: T.colors.line, width: 1px}, shadow: T.shadows.card, layout: {direction: .column}, children: [art, cardText]
-  art = frame {slot: .true, width: 100%, height: 224px, fill: T.colors.surface, children: [artRule]
+  art = frame {width: 100%, height: 224px, fill: T.colors.surface, children: [artRule]
     artRule = frame {left: 0px, bottom: 0px, width: 100%, height: 1px, fill: T.colors.line}
   }
   cardText = frame {width: 100%, padding: [24px, 24px, 28px, 24px], layout: {direction: .column, item-gap: 8px}, children: [cardTitle, cardBody]

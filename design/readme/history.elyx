@@ -3,8 +3,10 @@ import "tokens/radius.elyx" as Radius
 import "blocks/inspector.elyx" as Inspector
 import "components/type.elyx" as Text
 import "readme/app.elyx" as App
+import "readme/index.elyx" as Board
 
 // Every commit that changed a board, and the board as each one left it.
+@variants(Board.historyDark)
 export history = frame {
   left: 0px,
   top: 0px,

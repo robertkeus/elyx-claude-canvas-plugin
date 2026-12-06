@@ -8,8 +8,10 @@ import "tokens/radius.elyx" as Radius
 import "components/controls.elyx" as Controls
 import "components/type.elyx" as Text
 import "sample/product.elyx" as Sample
+import "readme/index.elyx" as Board
 
 // Play: a screen at full size, its links clickable, and how the next one arrives.
+@variants(Board.playDark)
 export play = frame {
   left: 0px,
   top: 0px,
