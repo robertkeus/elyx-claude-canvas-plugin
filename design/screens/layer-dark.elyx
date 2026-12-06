@@ -1,8 +1,10 @@
 import "screens/layer.elyx" as Layer
+import "index.elyx" as Index
 
 @with-context(theme=dark)
 file {}
 
+@variants(Index.layerDark)
 export layerDark = frame : Layer.layerSelected {
   title: "Layer selected, dark",
   caption: "The same view in dark mode. The chrome adapts, and the design under inspection stays true to its own theme."

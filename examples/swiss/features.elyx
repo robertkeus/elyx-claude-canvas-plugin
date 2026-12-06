@@ -41,7 +41,7 @@ export features = frame {
         index = text : P.mono {contents: "1.1"}
         tag = text : P.monoMuted {contents: "EN 1991 · ASCE 7"}
       }
-      figure = frame {width: 100%, height: 240px, slot: .true, border: {color: T.colors.line, width: 1px}}
+      figure = frame {width: 100%, height: 240px, border: {color: T.colors.line, width: 1px}}
       copy = frame {width: 100%, padding: [8px, 0px, 0px, 0px], layout: {direction: .column, item-gap: T.space.item}, children: [title, body]
         title = text : P.h3 {contents: "Every load case, combined"}
         body = text : P.body {width: 100%, contents: "Dead, live, snow and wind to EN 1991 and ASCE 7, combined into ULS and SLS cases for you."}

@@ -145,8 +145,7 @@ export sidebar = frame {
   body = frame {
     width: 100%,
     layout: {direction: .column, item-gap: 2px},
-    padding: [10px, 12px],
-    slot: .true
+    padding: [10px, 12px]
   }
 }
 

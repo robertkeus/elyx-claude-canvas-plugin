@@ -44,43 +44,43 @@ play = frame : Play.play {
 }
 
 @context(theme=dark)
-heroDark = frame : Hero.hero {
+export heroDark = frame : Hero.hero {
   left: 0px,
   top: 960px
 }
 
 @context(theme=dark)
-quickEditDark = frame : Quick.quickEdit {
+export quickEditDark = frame : Quick.quickEdit {
   left: 1520px,
   top: 960px
 }
 
 @context(theme=dark)
-libraryDark = frame : Library.library {
+export libraryDark = frame : Library.library {
   left: 3040px,
   top: 960px
 }
 
 @context(theme=dark)
-sharpZoomDark = frame : Zoom.sharpZoom {
+export sharpZoomDark = frame : Zoom.sharpZoom {
   left: 4560px,
   top: 960px
 }
 
 @context(theme=dark)
-dragScreensDark = frame : Drag.dragScreens {
+export dragScreensDark = frame : Drag.dragScreens {
   left: 6080px,
   top: 960px
 }
 
 @context(theme=dark)
-historyDark = frame : History.history {
+export historyDark = frame : History.history {
   left: 7600px,
   top: 960px
 }
 
 @context(theme=dark)
-playDark = frame : Play.play {
+export playDark = frame : Play.play {
   left: 9120px,
   top: 960px
 }

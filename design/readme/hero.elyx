@@ -3,8 +3,10 @@ import "icons/enter.svg" as enterIcon
 import "tokens/colors.elyx" as Colors
 import "components/type.elyx" as Text
 import "readme/app.elyx" as App
+import "readme/index.elyx" as Board
 
 // The banner at the top of the README, 2:1 so it holds at GitHub's width.
+@variants(Board.heroDark)
 export hero = frame {
   left: 0px,
   top: 0px,

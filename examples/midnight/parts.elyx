@@ -24,6 +24,7 @@ export logo = frame {
 }
 
 // Primary: white fill, near-black label, glass top highlight. One per section.
+@variants(ghostButton, accentButton, arrowButton)
 export button = frame {
   left: 0px, top: 120px, height: 44px, padding: [0px, 20px], corner-radius: T.radius.button,
   fill: T.colors.ink,
@@ -35,7 +36,6 @@ export button = frame {
 }
 
 // Ghost: 6% white glass, hairline ring, white label.
-@variant
 export ghostButton = frame : button {
   top: 180px,
   fill[0].color: T.colors.tint,
@@ -45,7 +45,6 @@ export ghostButton = frame : button {
 }
 
 // Accent: deep violet fill (white label passes 4.5:1), reserved for the highlighted pricing tier.
-@variant
 export accentButton = frame : button {
   top: 240px,
   fill[0].color: T.colors.accent-deep,
@@ -54,7 +53,6 @@ export accentButton = frame : button {
 }
 
 // Trailing arrow, for the hero and CTA primaries.
-@variant
 export arrowButton = frame : button {
   top: 300px, padding: [0px, 16px, 0px, 20px],
   overrides: [insert(arrow, after = button.label)]
@@ -62,6 +60,7 @@ export arrowButton = frame : button {
 }
 
 // Mono chip: hairline pill for metadata, versions and filters.
+@variants(dotChip)
 export chip = frame {
   left: 0px, top: 360px, height: 26px, padding: [0px, 12px], corner-radius: T.radius.pill,
   fill: T.colors.tint, border: {color: T.colors.line, width: 1px},
@@ -71,7 +70,6 @@ export chip = frame {
 }
 
 // Chip led by a status dot.
-@variant
 export dotChip = frame : chip {
   top: 400px, padding: [0px, 12px, 0px, 8px],
   overrides: [insert(dot, after = .nil)]

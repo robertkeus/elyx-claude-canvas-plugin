@@ -11,6 +11,7 @@ import "components/panel.elyx" as Panel
 import "components/type.elyx" as Text
 import "sample/product.elyx" as Sample
 import "sample/tokens.elyx" as Tokens
+import "readme/index.elyx" as Board
 
 export partsSide = frame : Sidebar.sidebar {
   left: 0px,
@@ -129,6 +130,7 @@ export partsSide = frame : Sidebar.sidebar {
 }
 
 // Every component and token, with how widely each one is used.
+@variants(Board.libraryDark)
 export library = frame {
   left: 0px,
   top: 0px,

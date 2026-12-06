@@ -7,6 +7,7 @@ import "tokens/spacing.elyx" as Spacing
 import "tokens/typography.elyx" as Type
 import "components/type.elyx" as Text
 
+@variants(iconButtonSoft, iconButtonActive)
 export iconButton = frame {
   left: 0px,
   top: 0px,
@@ -24,14 +25,12 @@ export iconButton = frame {
   }
 }
 
-@variant
 export iconButtonSoft = frame : iconButton {
   left: 48px,
   top: 0px,
   fill: Colors.colors.chip
 }
 
-@variant
 export iconButtonActive = frame : iconButton {
   left: 96px,
   top: 0px,
@@ -60,6 +59,7 @@ export chip = frame {
 }
 
 // Filter pill above a page's content.
+@variants(filterActive)
 export filter = frame {
   left: 80px,
   top: 48px,
@@ -77,7 +77,6 @@ export filter = frame {
   }
 }
 
-@variant
 export filterActive = frame : filter {
   left: 160px,
   top: 48px,
@@ -206,6 +205,7 @@ export picker = frame {
   }
 }
 
+@variants(toggleOff)
 export toggle = frame {
   left: 0px,
   top: 288px,
@@ -225,7 +225,6 @@ export toggle = frame {
   }
 }
 
-@variant
 export toggleOff = frame : toggle {
   left: 48px,
   top: 288px,

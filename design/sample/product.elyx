@@ -1,5 +1,6 @@
 import "sample/tokens.elyx" as Tokens
 
+@variants(buttonQuiet, buttonOutline, buttonDanger)
 export button = frame {
   left: 0px,
   top: 620px,
@@ -18,7 +19,6 @@ export button = frame {
   }
 }
 
-@variant
 export buttonQuiet = frame : button {
   left: 160px,
   top: 620px,
@@ -30,7 +30,6 @@ export buttonQuiet = frame : button {
   }
 }
 
-@variant
 export buttonOutline = frame : button {
   left: 0px,
   top: 860px,
@@ -43,7 +42,6 @@ export buttonOutline = frame : button {
   }
 }
 
-@variant
 export buttonDanger = frame : button {
   left: 160px,
   top: 860px,

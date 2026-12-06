@@ -21,6 +21,7 @@ export logo = frame {
 }
 
 // Primary pill: the one filled violet action in a section.
+@variants(pillButtonSoft)
 export pillButton = frame {
   left: 0px, top: 80px, height: 48px, padding: [0px, 24px],
   corner-radius: T.radius.pill, fill: T.colors.accent, shadow: T.shadow.button,
@@ -30,13 +31,13 @@ export pillButton = frame {
 }
 
 // Quiet pill for secondary plans and actions: tinted violet, deep-violet label (5.9:1).
-@variant
 export pillButtonSoft = frame : pillButton {
   left: 0px, top: 680px, fill[0].color: T.colors.accent-soft, shadow: [],
   label {fill[0].color: T.colors.accent-deep}
 }
 
 // Store-style button with a drawn phone glyph and a two-line label.
+@variants(storeButtonLight, storeButtonOutline)
 export storeButton = frame {
   left: 0px, top: 160px, height: 60px, padding: [0px, 28px, 0px, 24px],
   corner-radius: T.radius.pill, fill: T.colors.accent, shadow: T.shadow.button,
@@ -51,7 +52,6 @@ export storeButton = frame {
 }
 
 // White store button: the secondary on cream, the primary on the violet panel.
-@variant
 export storeButtonLight = frame : storeButton {
   left: 0px, top: 760px, fill[0].color: T.colors.surface, shadow: T.shadow.card, border: {color: T.colors.line, width: 1.5px},
   glyph {border[0].color: T.colors.ink, notch {fill[0].color: T.colors.ink}}
@@ -59,7 +59,6 @@ export storeButtonLight = frame : storeButton {
 }
 
 // Outline store button for violet or dark panels: transparent, so white text keeps the panel's contrast.
-@variant
 export storeButtonOutline = frame : storeButton {
   left: 0px, top: 840px, fill: [], shadow: [], border: {color: T.colors.on-accent, width: 2px},
   lines {kicker {contents: "Free · Android 10 or later"}, store {contents: "Get it on Android"}}
@@ -132,7 +131,7 @@ export phone = frame {
   layout: {direction: .column},
   children: [screen]
   screen = frame {
-    slot: .true, width: 100%, height: 100%, corner-radius: 40px, fill: T.colors.bg,
+    width: 100%, height: 100%, corner-radius: 40px, fill: T.colors.bg,
     padding: [12px, 18px, 18px, 18px], layout: {direction: .column, item-gap: 14px},
     children: [statusBar, homeBar]
     homeBar = frame {ignore-stack: .true, left: 85px, bottom: 8px, width: 110px, height: 5px, corner-radius: T.radius.pill, fill: T.colors.ink}
@@ -172,7 +171,7 @@ export quoteCard = frame {
 
 // Plan card: white r32 card, a pastel blob bleeding off the top-right corner (clipped), price, one action, check list.
 export planCard = frame {
-  left: 1000px, top: 0px, width: 408px, padding: 36px,
+  left: 1240px, top: 0px, width: 408px, padding: 36px,
   corner-radius: T.radius.large, fill: T.colors.surface, border: {color: T.colors.line, width: 1.5px}, shadow: T.shadow.card,
   layout: {direction: .column, item-gap: 28px},
   children: [blob, glyph, head, price, cta, list]

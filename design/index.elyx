@@ -47,8 +47,8 @@ components = frame : Components.components {
 }
 
 componentDetail = frame : Component.componentDetail {
-  left: 1760px,
-  top: 1260px,
+  left: 1905px,
+  top: 1270px,
   connections: [{target: tokens, label: "Tokens"}]
 }
 
@@ -74,7 +74,7 @@ search = frame : Search.search {
 }
 
 @context(theme=dark)
-layerDark = frame : LayerDark.layerDark {
+export layerDark = frame : LayerDark.layerDark {
   left: 3520px,
   top: 2520px
 }
@@ -92,7 +92,7 @@ focusPanels = frame : Focus.focusPanels {
 }
 
 @context(theme=dark)
-focusDark = frame : Focus.focus {
+export focusDark = frame : Focus.focus {
   left: 3520px,
   top: 3780px
 }
