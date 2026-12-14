@@ -19,6 +19,7 @@ import { fileVersions, hash, indexTree, LOG_FORMAT, mergeIndexes, parseLog, reac
 import { linksIn, metaLiteral, resolveLinks, TRANSITIONS } from './prototype.mjs'
 import { frameIds, sharedLink, sharePage, shareRequest, shareScale } from './share.mjs'
 import { treeToSvg } from './svg.mjs'
+import { viewSource } from './view.mjs'
 
 const IMAGES = { '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' }
 const FONTS = { '.ttf': 'font/ttf', '.otf': 'font/otf', '.ttc': 'font/collection', '.woff': 'font/woff', '.woff2': 'font/woff2' }
@@ -374,10 +375,8 @@ const contextOf = source => {
 
 const viewsFolder = () => path.join(root, '.elyx-canvas')
 
-// The CLI can only render a whole layer, and a screen at 16x would be enormous. So a
-// throwaway frame clips the layer to the visible region, and the engine draws just that
-// at the exact zoom: sharp at any scale, for the cost of one screenful of pixels. It has
-// to sit inside the project, because imports do not resolve from outside it.
+// The view file has to sit inside the project, because imports do not resolve from
+// outside it. viewSource says why it clips.
 const view = async ({ file, ref, kind, x, y, w, h, scale, contexts }) => {
   const absolute = await elyxFile(file)
   const numbers = [x, y, w, h, scale]
@@ -390,21 +389,7 @@ const view = async ({ file, ref, kind, x, y, w, h, scale, contexts }) => {
   return remember(`view:${await versionOf(absolute)}:${file}:${ref}:${numbers}:${options}`, () => inTurn(async () => {
     await mkdir(viewsFolder(), { recursive: true })
     const viewFile = path.join(viewsFolder(), `${randomBytes(8).toString('hex')}.elyx`)
-    await writeFile(viewFile, `import "${relative(absolute)}" as Source
-
-view = frame {
-  left: 0px,
-  top: 0px,
-  width: ${w}px,
-  height: ${h}px,
-  children: inner,
-
-  inner = ${kind} : Source.${ref} {
-    left: ${-x}px,
-    top: ${-y}px
-  }
-}
-`)
+    await writeFile(viewFile, viewSource({ importPath: relative(absolute), kind, ref, x, y, w, h }))
     try {
       return await renderTo(viewFile, scale, options)
     } finally {
